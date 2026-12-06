@@ -1,0 +1,142 @@
+casino_simulator/
+
+ app/
+
+api/
+
+HTTP endpoint katmanı
+
+- routes/
+- auth.py
+- users.py
+- wallet.py
+- games.py
+- transactions.py
+
+
+core/
+
+Uygulama konfigürasyonu ve güvenlik
+- config.py
+- security.py
+
+
+database/
+
+SQLAlchemy bağlantısı ve session yönetimi
+- database.py
+- base.py
+
+
+models/
+
+SQLAlchemy ORM modelleri
+- user.py
+- wallet.py
+- transaction.py
+
+
+schemas/
+
+Pydantic veri modelleri
+- auth.py
+- user.py
+- wallet.py
+- transaction.py
+- game.py
+
+
+repositories/
+
+Veritabanı erişim katmanı
+- user_repository.py
+- wallet_repository.py
+- transaction_repository.py
+
+
+services/
+
+İş mantığı katmanı
+- auth_service.py
+- wallet_service.py
+- transaction_service.py
+- game_service.py
+
+
+games/
+
+Oyun mekanikleri ve OOP
+- base_game.py
+- blackjack.py
+- roulette.py
+- dice.py
+- slots.py
+
+
+dependencies/
+- auth.py
+- database.py
+
+
+
+
+ alembic/
+
+Veritabanı migration dosyaları
+ tests/
+
+Unit ve integration testleri
+ main.py
+
+ requirements.txt
+
+ .env
+
+
+
+ Katman	Sorumluluk
+API / Routes	İstekleri karşılar ve cevap döndürür.
+Schemas	Gelen ve giden verileri doğrular.
+Models	Veritabanı tablolarını Python sınıflarıyla tanımlar.
+Repositories	Veritabanı sorgularını gerçekleştirir.
+Services	İş kurallarını uygular.
+Games	Oyunların mekaniklerini yönetir.
+Core	Güvenlik ve konfigürasyon ayarlarını yönetir.
+Dependencies	FastAPI bağımlılıklarını sağlar.
+
+
+
+.\venv\Scripts\Activate.ps1
+
+
+Encapsulation: Veritabanı işlemlerini repository içerisinde tutacağız.
+
+
+
+Abstraction: Service katmanı repository'nin iç işleyişini bilmeyecek.
+
+
+
+Inheritance: Oyunlarda BaseGame üzerinden kullanacağız.
+
+
+
+Polymorphism: Her oyun kendi play() davranışını uygulayacak.
+
+
+
+Dependency Injection: FastAPI dependency sistemiyle nesneleri birbirine bağlayacağız.
+
+SessionLocal() yeni bir oturum oluşturur.
+
+
+
+yield db oturumu FastAPI'ye verir.
+
+
+
+İstek tamamlandığında finally çalışır.
+
+
+
+db.close() oturumu kapatır.
